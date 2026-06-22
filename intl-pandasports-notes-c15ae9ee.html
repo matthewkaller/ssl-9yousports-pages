@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>熊猫体育 · 信息索引站</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f8fcfc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1a2e3a;
+      line-height: 1.6;
+      padding: 2rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page {
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    /* 开场短句 —— 像一句轻声自语 */
+    .opening {
+      font-size: 1.1rem;
+      color: #2d5f6b;
+      letter-spacing: 0.02em;
+      padding: 1.6rem 0 0.6rem;
+      border-bottom: 1px solid #cfe3e8;
+      margin-bottom: 2.2rem;
+    }
+
+    .opening em {
+      font-style: normal;
+      background: linear-gradient(135deg, #2c7a8c 0%, #3fa7ba 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 500;
+    }
+
+    /* 承接段落 —— 温和、娓娓道来 */
+    .story-block {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2rem 2rem 2.2rem;
+      box-shadow: 0 8px 24px rgba(38, 112, 126, 0.06);
+      margin-bottom: 2.5rem;
+      transition: box-shadow 0.2s;
+    }
+
+    .story-block p {
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+    }
+
+    .story-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-block .highlight-link {
+      color: #1f7a8c;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1.5px dotted #7ec4d4;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .story-block .highlight-link:hover {
+      color: #0b5668;
+      border-bottom-color: #1f7a8c;
+    }
+
+    /* 网格卡片 —— 特性/索引模块 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+      margin: 2.4rem 0 1.8rem;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.6rem 1.4rem 1.8rem;
+      box-shadow: 0 4px 12px rgba(42, 95, 108, 0.05);
+      border: 1px solid #e2f0f3;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(36, 99, 114, 0.08);
+      border-color: #b5dbe3;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1f5f6d;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feature-card h3::before {
+      content: "◈";
+      color: #3fa7ba;
+      font-size: 1.2rem;
+      margin-right: 4px;
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #2f4a55;
+      margin-bottom: 0;
+      line-height: 1.55;
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.75rem;
+      background: #e3f2f5;
+      color: #1f6d7e;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+    }
+
+    /* 温和结尾  +  场景/提示混排 */
+    .gentle-closing {
+      background: #e3f1f4;
+      border-radius: 28px;
+      padding: 2rem 2.2rem;
+      margin-top: 2.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .closing-text {
+      flex: 2 1 260px;
+    }
+
+    .closing-text p {
+      font-size: 1rem;
+      color: #1a3f49;
+      margin-bottom: 0.5rem;
+    }
+
+    .closing-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .closing-text .quiet-link {
+      color: #116d82;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid #7bb9ca;
+    }
+
+    .closing-text .quiet-link:hover {
+      color: #064351;
+      border-bottom-color: #116d82;
+    }
+
+    .faq-mini {
+      flex: 1 1 200px;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(4px);
+      border-radius: 20px;
+      padding: 1.2rem 1.4rem;
+      margin-top: 0.8rem;
+    }
+
+    .faq-mini summary {
+      font-weight: 500;
+      color: #145d6e;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .faq-mini summary::before {
+      content: "❓";
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    .faq-mini p {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: #1e4d5a;
+      line-height: 1.5;
+    }
+
+    /* 响应式微调 */
+    @media (max-width: 680px) {
+      body {
+        padding: 1.2rem 0.8rem;
+      }
+
+      .story-block {
+        padding: 1.5rem 1.2rem;
+      }
+
+      .gentle-closing {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.6rem 1.2rem;
+      }
+
+      .faq-mini {
+        margin-top: 1.2rem;
+      }
+
+      .features-grid {
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .opening {
+        font-size: 1rem;
+      }
+
+      .feature-card h3 {
+        font-size: 1.05rem;
+      }
+    }
+
+    /* 小点缀 —— 蓝绿色系 */
+    .accent-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #3fa7ba;
+      border-radius: 50%;
+      margin: 0 4px 0 2px;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <!-- 开场短句：安静入题 -->
+  <div class="opening">
+    <em>熊猫体育</em> —— 其实是一个很大的资料集合，慢慢整理，慢慢看。
+  </div>
+
+  <!-- 承接段落：叙事 + 自然嵌入链接 -->
+  <div class="story-block">
+    <p>
+      当初只是为了方便自己查阅比赛信息和运动数据，结果越收集越多，慢慢就变成了一个以「<a href="https://intl-pandasports.com" class="highlight-link">熊猫体育</a>」为名的索引库。没有花哨的排行榜，也没有实时滚动的弹幕，更多时候它像一间安静的档案室：赛程、规则、队伍沿革、场地参数…… 各种零散但真实的信息被归类存放。
+    </p>
+    <p>
+      我习惯把看到的资料随手记进去，时间长了，反而觉得这种“慢整理”的方式很适合日常。不用追赶热度，也不用担心错过什么。如果你也喜欢自己查、自己比对，那这里或许能成为一个安静的信息起点。
+    </p>
+  </div>
+
+  <!-- 特点列表（网格卡片） -->
+  <div class="features-grid">
+    <div class="feature-card">
+      <h3>项目分类</h3>
+      <p>足球、篮球、网球、田径、格斗…… 主流项目按类别归档，每个条目都附有信息来源和更新时间。</p>
+      <span class="card-tag">持续补充</span>
+    </div>
+    <div class="feature-card">
+      <h3>赛事速查</h3>
+      <p>联赛结构、杯赛规则、历史冠军——省去反复搜索的麻烦，一页之内能看到基本脉络。</p>
+      <span class="card-tag">索引导向</span>
+    </div>
+    <div class="feature-card">
+      <h3>术语·笔记</h3>
+      <p>一些少见于主流媒体的运动术语、裁判手势、场地标注，整理成短条目，方便随时回看。</p>
+      <span class="card-tag">冷门但有用</span>
+    </div>
+    <div class="feature-card">
+      <h3>无广·纯内容</h3>
+      <p>页面没有漂浮广告、没有自动播放的视频，只有文字、表格和少量必要的图片说明。</p>
+      <span class="card-tag">安静阅读</span>
+    </div>
+  </div>
+
+  <!-- 温和结尾 + 迷你常见疑问 -->
+  <div class="gentle-closing">
+    <div class="closing-text">
+      <p>资料整理从来不是一次性的事。每隔一段时间，我都会把新的规则变动、球队更名、赛事调整更新进去。</p>
+      <p>如果你也在找一份相对安静、可追溯的运动信息索引，可以来 <a href="https://intl-pandasports.com" class="quiet-link">熊猫体育</a> 随便看看。不用急着记住什么，慢慢翻就好。</p>
+    </div>
+    <div class="faq-mini">
+      <details>
+        <summary>常见疑问摘要</summary>
+        <p><strong>内容来源？</strong> 主要来自公开的赛事官网、联合会文件及维基类站点，每页底部会标注参考链接。</p>
+        <p><strong>更新频率？</strong> 视赛季节奏而定，通常每月集中补充 1～2 次。重大规则变动会更快跟进。</p>
+        <p><strong>可以转载吗？</strong> 若只引用单条数据，注明出处即可；批量使用建议先对照原始来源核实。</p>
+      </details>
+    </div>
+  </div>
+
+  <!-- 极简页脚，仅占位 -->
+  <div style="margin-top: 2.8rem; border-top: 1px solid #d6e7eb; padding: 1.2rem 0 0.4rem; font-size: 0.8rem; color: #63828d; text-align: center;">
+    熊猫体育 · 信息索引 · 持续整理中
+  </div>
+</div>
+</body>
+</html>
